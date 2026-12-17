@@ -43,7 +43,7 @@ def make_range(
 # ==========================================
 # နှစ်အလိုက် / မေဂျာအလိုက် ခုံနံပါတ်များ
 # နှစ် - ပ (1st), ဒု (2nd), တ (3rd), စ (4th)
-# မေဂျာ - ဓ (ဓာတုဗေဒ), ရပ (ရူပဗေဒ), သခ (သင်္ချာ), သတ (သတ္တဗေဒ), ရခ (ရုက္ခဗေဒ)
+# မေဂျာ - ဓ (ဓာတုဗေဒ), ရပ (ရူပဗေဒ), သခ (သင်္ချာ), သတ (သတ္တဗေဒ), ရခ (ရုက္ခဗေဒ), ပ (ပထဝီဝင်), အ (အင်္ဂလိပ်စာ), ဒ (ဒဿနိကဗေဒ), မ (မြန်မာစာ), သ (သမိုင်း)
 # ==========================================
 PASSED_SEATS = set()
 QUALIFY_SEATS = set()
@@ -75,6 +75,9 @@ PASSED_SEATS |= make_range("စ-ရပ-", 1, 41, exclude=[3], qualify=[10,22,27,
 PASSED_SEATS |= make_range("စ-သခ-", 1, 43, exclude=[2,33,42], qualify=[15])
 PASSED_SEATS |= make_range("စ-သတ-", 1, 8, exclude=[7], qualify=[4])
 PASSED_SEATS |= make_range("စ-ရခ-", 1, 6, exclude=[3,4])
+PASSED_SEATS |= make_range("စ-ပ-", 1, 593, exclude=[1,25,45,57,69,86,137,188,189,230,237,252,285,295,298,318,367,372,412,458,474,475,490,498,500,502,526,539,550,563,565,571])
+PASSED_SEATS |= make_range("စ-အ-", 1, 163, exclude=[23,25,47,67,70,103,104,143,153])
+PASSED_SEATS |= make_range("စ-ဒ-", 1, 114, exclude=[67,75,89,100,102]),qualify=[52,76,87])
 
 
 # ==========================================
@@ -83,7 +86,8 @@ PASSED_SEATS |= make_range("စ-ရခ-", 1, 6, exclude=[3,4])
 SERVICE_FOOTER = """
 ──────────────────────
 📌 **Kaung Kaung Education Service**
-📍 လိပ်စာ - ရေနံချောင်း, 
+အဝေးသင် ကျောင်းအပ်၊ ဘွဲ့လျှောက်လွှာတင်ရန် 
+Admin Account - @KaungHtetKyaw959
  📞09253616440
 """
 
@@ -91,7 +95,7 @@ SERVICE_FOOTER = """
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "မင်္ဂလာပါ။ အောင်စာရင်းစစ်ဆေးရန် ခုံအမှတ်အပြည့်အစုံကို ရိုက်ထည့်ပေးပါ။\n"
-        "ဥပမာ - ပ-ဓ-၁(ync)"
+        "ဥပမာ - စ-ပ-၁(ync)"
         f"{SERVICE_FOOTER}"
     )
 
