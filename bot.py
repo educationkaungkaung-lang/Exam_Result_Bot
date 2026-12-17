@@ -57,44 +57,39 @@ def add_group(
     qualify_target |= q_set
 
 
-# ==========================================
-# နှစ်အလိုက် / မေဂျာအလိုက် ခုံနံပါတ်များ
-# နှစ် - ပ (1st), ဒု (2nd), တ (3rd), စ (4th)
-# မေဂျာ - ဓ (ဓာတုဗေဒ), ရပ (ရူပဗေဒ), သခ (သင်္ချာ), သတ (သတ္တဗေဒ), ရခ (ရုက္ခဗေဒ), ပ (ပထဝီဝင်), အ (အင်္ဂလိပ်စာ), ဒ (ဒဿနိကဗေဒ), မ (မြန်မာစာ), သ (သမိုင်း)
-# ==========================================
 PASSED_SEATS: set[str] = set()
 QUALIFY_SEATS: set[str] = set()
 
 # --- ပထမနှစ် (ပ) ---
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "ပ-ဓ-", 1, 16, exclude=[1, 3, 8, 10, 11, 15])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "ပ-ရပ-", 1, 23, exclude=[2, 3, 5, 8, 10, 12, 13, 14, 15, 16, 17])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "ပ-သခ-", 1, 19, exclude=[2, 5, 6, 7, 9, 11, 13, 14, 15, 17])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "ပ-သတ-", 1, 6, exclude=[4])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "ပ-ရခ-", 1, 3, exclude=[1, 2])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "ပ-ဓ-", 1, 16, exclude=[1, 3, 8, 10, 11, 15])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "ပ-ရပ-", 1, 23, exclude=[2, 3, 5, 8, 10, 12, 13, 14, 15, 16, 17])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "ပ-သခ-", 1, 19, exclude=[2, 5, 6, 7, 9, 11, 13, 14, 15, 17, 20])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "ပ-သတ-", 1, 6, exclude=[4])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "ပ-ရခ-", 1, 3, exclude=[1, 2])
 
 # --- ဒုတိယနှစ် (ဒု) ---
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "ဒု-ဓ-", 1, 18, exclude=[2, 7, 8])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "ဒု-ရပ-", 1, 41, exclude=[2, 11, 22, 28, 30, 33, 37, 38, 39])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "ဒု-သခ-", 1, 31, exclude=[12, 13, 22, 24, 28, 29, 30])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "ဒု-သတ-", 1, 2, exclude=[])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "ဒု-ရခ-", 1, 10, exclude=[])  # နောက်ဆုံးဂဏန်း 10 ကို လိုအပ်သလို ပြင်ပါ
+add_group(PASSED_SEATS, QUALIFY_SEATS, "ဒု-ဓ-", 1, 18, exclude=[2, 7, 8])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "ဒု-ရပ-", 1, 41, exclude=[2, 11, 22, 28, 30, 33, 37, 38, 39])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "ဒု-သခ-", 1, 31, exclude=[12, 13, 22, 24, 28, 29, 30])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "ဒု-သတ-", 1, 2, exclude=[])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "ဒု-ရခ-", 1, 1, exclude=[])
 
 # --- တတိယနှစ် (တ) ---
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "တ-ဓ-", 1, 14, exclude=[1, 6])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "တ-ရပ-", 1, 39, exclude=[24, 26, 27, 28, 29, 31, 36])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "တ-သခ-", 1, 30, exclude=[14, 25])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "တ-သတ-", 1, 10, exclude=[])  # နောက်ဆုံးဂဏန်း 10 ကို လိုအပ်သလို ပြင်ပါ
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "တ-ရခ-", 1, 5, exclude=[1])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "တ-ဓ-", 1, 14, exclude=[1, 6])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "တ-ရပ-", 1, 39, exclude=[24, 26, 27, 28, 29, 31, 36])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "တ-သခ-", 1, 30, exclude=[14, 25])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "တ-သတ-", 1, 1, exclude=[])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "တ-ရခ-", 1, 5, exclude=[1])
 
 # --- စတုတ္ထနှစ် (စ) ---
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-ဓ-", 1, 36, exclude=[16, 25], qualify=[2, 7])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-ရပ-", 1, 41, exclude=[3], qualify=[10, 22, 27, 38])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-သခ-", 1, 43, exclude=[2, 33, 42], qualify=[15])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-သတ-", 1, 8, exclude=[7], qualify=[4])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-ရခ-", 1, 6, exclude=[3, 4])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-ပ-", 1, 593, exclude=[1, 25, 45, 57, 69, 86, 137, 188, 189, 230, 237, 252, 285, 295, 298, 318, 367, 372, 412, 458, 474, 475, 490, 498, 500, 502, 526, 539, 550, 563, 565, 571])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-အ-", 1, 163, exclude=[23, 25, 47, 67, 70, 103, 104, 143, 153])
-# add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-ဒ-", 1, 114, exclude=[67, 75, 89, 100, 102], qualify=[52, 76, 87])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-ဓ-", 1, 36, exclude=[16, 25], qualify=[2, 7])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-ရပ-", 1, 41, exclude=[3], qualify=[10, 22, 27, 38])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-သခ-", 1, 43, exclude=[2, 33, 42], qualify=[15])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-သတ-", 1, 8, exclude=[7], qualify=[4])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-ရခ-", 1, 6, exclude=[3, 4])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-ပ-", 1, 593, exclude=[1, 25, 45, 57, 69, 86, 137, 188, 189, 230, 237, 252, 285, 295, 298, 318, 367, 372, 412, 458, 474, 475, 490, 498, 500, 502, 526, 539, 550, 563, 565, 571])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-အ-", 1, 163, exclude=[23, 25, 47, 67, 70, 103, 104, 143, 153])
+add_group(PASSED_SEATS, QUALIFY_SEATS, "စ-ဒ-", 1, 114, exclude=[67, 75, 89, 100, 102], qualify=[52, 76, 87])
 
 
 # ==========================================
@@ -153,4 +148,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
